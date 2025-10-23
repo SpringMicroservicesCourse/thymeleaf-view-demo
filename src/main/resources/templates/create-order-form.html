@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpringBucks - 咖啡訂購系統</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+        .main-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 2rem;
+        }
+        .page-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid #667eea;
+        }
+        .page-header h1 {
+            color: #667eea;
+            font-weight: bold;
+        }
+        .page-header i {
+            font-size: 3rem;
+            color: #764ba2;
+        }
+        .section-title {
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .table-container {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .coffee-table {
+            margin-bottom: 0;
+        }
+        .coffee-table thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .coffee-table th {
+            border: none;
+            padding: 1rem;
+            font-weight: 600;
+        }
+        .coffee-table tbody tr {
+            transition: all 0.3s;
+        }
+        .coffee-table tbody tr:hover {
+            background-color: #e7f1ff;
+            transform: scale(1.02);
+        }
+        .order-form {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 2rem;
+        }
+        .checkbox-item {
+            background: white;
+            padding: 0.8rem 1.2rem;
+            border-radius: 10px;
+            margin-bottom: 0.8rem;
+            transition: all 0.3s;
+            border: 2px solid #e0e0e0;
+        }
+        .checkbox-item:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+        .checkbox-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 0.8rem;
+            cursor: pointer;
+        }
+        .checkbox-item label {
+            margin-bottom: 0;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            padding: 0.8rem 3rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+        .alert-custom {
+            border-radius: 10px;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="main-container">
+            <!-- 頁面標題 -->
+            <div class="page-header">
+                <i class="bi bi-cup-hot-fill"></i>
+                <h1>SpringBucks 咖啡訂購系統</h1>
+                <p class="text-muted mb-0">歡迎光臨，請選擇您喜愛的咖啡</p>
+            </div>
+
+            <!-- 可用咖啡列表 -->
+            <div class="table-container">
+                <h2 class="section-title">
+                    <i class="bi bi-cup-straw"></i>
+                    今日咖啡選單
+                </h2>
+                <div class="table-responsive">
+                    <table class="table coffee-table table-hover">
+                        <thead>
+                            <tr>
+                                <th><i class="bi bi-cup-fill me-2"></i>咖啡名稱</th>
+                                <th><i class="bi bi-currency-dollar me-2"></i>價格</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="coffee : ${coffeeList}">
+                                <td class="fw-bold">
+                                    <i class="bi bi-cup-hot-fill text-warning me-1"></i>
+                                    <span th:text="${coffee.name}">Espresso</span>
+                                </td>
+                                <td class="text-success fw-bold" th:text="${coffee.price}">TWD 60.0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 訂單表單 -->
+            <div class="order-form">
+                <h2 class="section-title">
+                    <i class="bi bi-cart-fill"></i>
+                    建立您的訂單
+                </h2>
+                <form action="#" th:action="@{/order/}" method="post">
+                    <!-- 客戶名稱輸入 -->
+                    <div class="mb-4">
+                        <label for="customerName" class="form-label fw-bold">
+                            <i class="bi bi-person-fill me-2"></i>客戶姓名
+                        </label>
+                        <input type="text" 
+                               class="form-control form-control-lg" 
+                               id="customerName" 
+                               name="customer" 
+                               placeholder="請輸入您的姓名" />
+                    </div>
+
+                    <!-- 咖啡選擇 -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">
+                            <i class="bi bi-check2-square me-2"></i>選擇咖啡
+                        </label>
+                        <div class="coffee-selection">
+                            <div class="checkbox-item d-flex align-items-center" th:each="coffee : ${coffeeList}">
+                                <input type="checkbox" 
+                                       name="items" 
+                                       th:value="${coffee.name}" 
+                                       th:id="'coffee-' + ${coffee.name}" />
+                                <label th:for="'coffee-' + ${coffee.name}" 
+                                       class="flex-grow-1">
+                                    <i class="bi bi-cup-hot-fill text-warning me-1"></i>
+                                    <span th:text="${coffee.name}">Espresso</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 錯誤訊息顯示 -->
+                    <div th:if="${message != null and message != ''}" class="alert alert-warning alert-custom" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                        <span th:text="${message}"></span>
+                    </div>
+
+                    <!-- 提交按鈕 -->
+                    <div class="text-center mt-4">
+                        <button type="submit" class="btn btn-primary btn-submit">
+                            <i class="bi bi-send-fill me-2"></i>送出訂單
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
