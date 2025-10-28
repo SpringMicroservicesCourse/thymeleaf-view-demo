@@ -1,246 +1,1112 @@
-# Spring Boot 咖啡訂單服務 ⚡
+# thymeleaf-view-demo
 
-[![Java](https://img.shields.io/badge/Java-21-orange.svg)](https://www.oracle.com/java/)
+> Server-side rendering with Thymeleaf template engine and form-based order management
+
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.4.5-brightgreen.svg)](https://spring.io/projects/spring-boot)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Java](https://img.shields.io/badge/Java-21-orange.svg)](https://openjdk.org/)
+[![Thymeleaf](https://img.shields.io/badge/Thymeleaf-3.1-green.svg)](https://www.thymeleaf.org/)
+[![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-purple.svg)](https://getbootstrap.com/)
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-## 專案介紹
+A comprehensive demonstration of **Thymeleaf template engine** for server-side rendering, featuring form submission, data binding, @ModelAttribute usage, Bean Validation integration, and modern responsive UI design with Bootstrap 5.
 
-這是一個基於 Spring Boot 3.x 的咖啡訂單管理系統，展示了 Spring MVC 與 Thymeleaf 模板引擎的整合應用。專案主要用於學習 Spring Boot 微服務架構中的 Web 層實作，特別是模板引擎的使用方式。
+## Features
 
-> 💡 **為什麼選擇此專案？**
-> - 完整的 Spring Boot 3.x 實作範例
-> - 展示 Thymeleaf 模板引擎的實際應用
-> - 整合 JPA 與 Hibernate 6.x
-> - 使用 Joda Money 處理貨幣計算
+- Thymeleaf server-side template rendering
+- Form-based HTML submission (application/x-www-form-urlencoded)
+- @ModelAttribute automatic model population
+- BindingResult validation error handling
+- Bootstrap 5 responsive UI with gradient design
+- Multiple content negotiation (HTML forms + JSON API)
+- Money type formatting with custom Formatter
+- @Cacheable for performance optimization
+- Bean Validation (Jakarta) integration
+- Clean MVC architecture separation
 
-### 🎯 專案特色
+## Tech Stack
 
-- **模板引擎整合**：使用 Thymeleaf 作為服務端模板引擎
-- **貨幣處理**：使用 Joda Money 精確處理台幣金額
-- **快取機制**：整合 Spring Cache 提升查詢效能
-- **資料驗證**：使用 Jakarta Bean Validation 進行資料驗證
-- **多格式支援**：支援 JSON、表單資料等多種請求格式
+- Spring Boot 3.4.5
+- Spring Web MVC
+- Thymeleaf 3.1 (Template Engine)
+- Spring Data JPA
+- Java 21
+- H2 Database 2.3.232
+- Joda Money 2.0.2
+- Bean Validation (Jakarta)
+- Bootstrap 5.3
+- Lombok
+- Maven 3.8+
 
-## 技術棧
+## Getting Started
 
-### 核心框架
-- **Spring Boot 3.4.5** - 微服務框架
-- **Spring MVC** - Web 層處理
-- **Spring Data JPA** - 資料存取層
-- **Hibernate 6.x** - ORM 框架
-- **Thymeleaf** - 模板引擎
+### Prerequisites
 
-### 開發工具與輔助
-- **Joda Money 2.0.2** - 貨幣處理
-- **H2 Database** - 內嵌資料庫
-- **Lombok** - 減少樣板程式碼
-- **Apache Commons Lang3** - 工具類別
+- JDK 21 or higher
+- Maven 3.8+ (or use included Maven Wrapper)
 
-## 專案結構
+### Quick Start
 
-```
-thymeleaf-view-demo/
-├── src/
-│   ├── main/
-│   │   ├── java/
-│   │   │   └── tw/fengqing/spring/springbucks/waiter/
-│   │   │       ├── controller/          # 控制器層
-│   │   │       │   ├── CoffeeController.java
-│   │   │       │   ├── CoffeeOrderController.java
-│   │   │       │   └── request/         # 請求物件
-│   │   │       ├── model/               # 實體類別
-│   │   │       │   ├── Coffee.java
-│   │   │       │   ├── CoffeeOrder.java
-│   │   │       │   ├── BaseEntity.java
-│   │   │       │   └── MoneyConverter.java
-│   │   │       ├── repository/          # 資料存取層
-│   │   │       │   ├── CoffeeRepository.java
-│   │   │       │   └── CoffeeOrderRepository.java
-│   │   │       ├── service/             # 業務邏輯層
-│   │   │       │   ├── CoffeeService.java
-│   │   │       │   └── CoffeeOrderService.java
-│   │   │       └── WaiterServiceApplication.java
-│   │   └── resources/
-│   │       ├── application.properties    # 應用程式設定
-│   │       ├── schema.sql              # 資料庫結構
-│   │       ├── data.sql                # 初始資料
-│   │       └── templates/              # Thymeleaf 模板
-│   │           └── order/
-│   │               └── createOrderForm.html
-│   └── test/
-├── pom.xml
-└── README.md
-```
+**Step 1: Clone and build**
 
-## 快速開始
-
-### 前置需求
-- **Java 21** - 開發環境
-- **Maven 3.6+** - 建置工具
-- **IDE** - IntelliJ IDEA 或 Eclipse
-
-### 安裝與執行
-
-1. **克隆此倉庫：**
 ```bash
-git clone https://github.com/SpringMicroservicesCourse/thymeleaf-view-demo.git
-```
-
-2. **進入專案目錄：**
-```bash
+git clone <repository-url>
 cd thymeleaf-view-demo
+./mvnw clean compile
 ```
 
-3. **編譯專案：**
+**Step 2: Run the application**
+
 ```bash
-mvn clean compile
+./mvnw spring-boot:run
 ```
 
-4. **執行應用程式：**
-```bash
-mvn spring-boot:run
-```
+**Step 3: Open in browser**
 
-5. **測試應用程式：**
 ```bash
-# 開啟瀏覽器訪問
-# 開發人員工具
+# Order form page (Thymeleaf template)
 http://localhost:8080/order/
+
+# View all coffees (JSON)
+http://localhost:8080/coffee/
 ```
 
-## API 端點說明
+## Configuration
 
-### 咖啡管理 API
+### Application Properties
 
-| 方法 | 端點 | 說明 | 請求格式 |
-|------|------|------|----------|
-| GET | `/coffee/` | 取得所有咖啡 | - |
-| GET | `/coffee/{id}` | 取得特定咖啡 | - |
-| GET | `/coffee/?name={name}` | 依名稱查詢咖啡 | - |
-| POST | `/coffee/` | 新增咖啡 | JSON/Form |
-
-### 訂單管理 API
-
-| 方法 | 端點 | 說明 | 請求格式 |
-|------|------|------|----------|
-| GET | `/order/{id}` | 取得訂單 | - |
-| POST | `/order/` | 建立訂單 | JSON |
-| GET | `/order/` | 訂單表單頁面 | - |
-
-## 進階說明
-
-### 環境變數
 ```properties
-# 資料庫設定
-spring.datasource.url=jdbc:h2:mem:testdb
-spring.datasource.driverClassName=org.h2.Driver
-
-# JPA 設定
+# JPA/Hibernate configuration
 spring.jpa.hibernate.ddl-auto=none
-spring.jpa.show-sql=true
-spring.jpa.format-sql=true
+spring.jpa.properties.hibernate.show_sql=true
+spring.jpa.properties.hibernate.format_sql=true
 
-# Thymeleaf 設定
+# Thymeleaf configuration (development)
 spring.thymeleaf.cache=false
 spring.thymeleaf.prefix=classpath:/templates/
 spring.thymeleaf.suffix=.html
 
-# 伺服器設定
+# Server configuration
 server.port=8080
 ```
 
-### 重要程式碼說明
+**Thymeleaf Settings:**
+- `cache=false`: Disable template caching for development (auto-reload)
+- `prefix`: Template file location
+- `suffix`: Template file extension
 
-#### 1. Money 轉換器
+**Production Configuration:**
+
+```properties
+# Enable cache for production
+spring.thymeleaf.cache=true
+```
+
+## Usage
+
+### Application Flow
+
+```
+1. Spring Boot starts
+   ↓
+2. H2 database initialized with schema.sql
+   - Creates t_coffee and t_order tables
+   - Inserts 5 coffee records
+   ↓
+3. User accesses GET /order/
+   ↓
+4. CoffeeOrderController executes:
+   - @ModelAttribute provides coffeeList to model
+   - Returns "create-order-form" view name
+   - Thymeleaf renders create-order-form.html
+   ↓
+5. User submits form (POST /order/)
+   ↓
+6. Spring MVC processes:
+   - Binds form data to NewOrderRequest
+   - @Valid triggers Bean Validation
+   - BindingResult captures validation errors
+   ↓
+7. Success: Redirect to /order/{id}
+   Failure: Re-render form with error messages
+```
+
+### API Endpoints
+
+#### Coffee Management
+
+| Method | Endpoint | Description | Content-Type |
+|--------|----------|-------------|--------------|
+| GET | `/coffee/` | Get all coffees | application/json |
+| GET | `/coffee/{id}` | Get coffee by ID | application/json |
+| GET | `/coffee/?name={name}` | Get coffee by name | application/json |
+| POST | `/coffee/` | Create new coffee | application/json |
+
+#### Order Management
+
+| Method | Endpoint | Description | Content-Type |
+|--------|----------|-------------|--------------|
+| GET | `/order/` | Show order form (Thymeleaf) | text/html |
+| POST | `/order/` | Create order (Form) | application/x-www-form-urlencoded |
+| POST | `/order/` | Create order (JSON) | application/json |
+| GET | `/order/{id}` | Get order by ID | application/json |
+
+### Code Example
+
+#### CoffeeOrderController
+
 ```java
-/**
- * JPA 屬性轉換器
- * 用於在資料庫和 Java 物件之間轉換 Money 類型
- * 將金額儲存為最小貨幣單位（分）以確保精確度
- */
-@Converter(autoApply = true)
-public class MoneyConverter implements AttributeConverter<Money, Long> {
-    // 實作細節...
+@Controller
+@RequestMapping("/order")
+@Slf4j
+public class CoffeeOrderController {
+    @Autowired
+    private CoffeeOrderService orderService;
+    
+    @Autowired
+    private CoffeeService coffeeService;
+
+    /**
+     * @ModelAttribute method
+     * Automatically adds coffeeList to model for ALL handler methods
+     * Executed BEFORE each request handler
+     */
+    @ModelAttribute
+    public List<Coffee> coffeeList() {
+        return coffeeService.getAllCoffee();
+    }
+
+    /**
+     * Show order creation form
+     * GET /order/
+     * 
+     * @return ModelAndView with view name "create-order-form"
+     */
+    @GetMapping(path = "/")
+    public ModelAndView showCreateForm() {
+        return new ModelAndView("create-order-form");
+    }
+
+    /**
+     * Handle form submission
+     * POST /order/
+     * Content-Type: application/x-www-form-urlencoded
+     * 
+     * @param newOrder Form data bound to NewOrderRequest
+     * @param result Validation result
+     * @param map Model attributes
+     * @return View name or redirect URL
+     */
+    @PostMapping(path = "/", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE)
+    public String createOrder(@Valid NewOrderRequest newOrder,
+                             BindingResult result, 
+                             ModelMap map) {
+        if (result.hasErrors()) {
+            log.warn("Binding Result: {}", result);
+            map.addAttribute("message", result.toString());
+            return "create-order-form";  // Re-render form with errors
+        }
+
+        log.info("Receive new Order {}", newOrder);
+        Coffee[] coffeeList = coffeeService.getCoffeeByName(newOrder.getItems())
+                .toArray(new Coffee[] {});
+        CoffeeOrder order = orderService.createOrder(newOrder.getCustomer(), coffeeList);
+        
+        return "redirect:/order/" + order.getId();  // Redirect to order detail
+    }
+
+    /**
+     * Handle JSON submission
+     * POST /order/
+     * Content-Type: application/json
+     */
+    @PostMapping(path = "/", consumes = MediaType.APPLICATION_JSON_VALUE,
+                produces = MediaType.APPLICATION_JSON_VALUE)
+    @ResponseBody
+    @ResponseStatus(HttpStatus.CREATED)
+    public CoffeeOrder create(@RequestBody NewOrderRequest newOrder) {
+        log.info("Receive new Order {}", newOrder);
+        Coffee[] coffeeList = coffeeService.getCoffeeByName(newOrder.getItems())
+                .toArray(new Coffee[] {});
+        return orderService.createOrder(newOrder.getCustomer(), coffeeList);
+    }
 }
 ```
 
-#### 2. Thymeleaf 控制器
+#### Thymeleaf Template (create-order-form.html)
+
+```html
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>SpringBucks - 咖啡訂購系統</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" 
+          rel="stylesheet">
+</head>
+<body>
+    <!-- Coffee Menu Table -->
+    <table class="table">
+        <thead>
+            <tr>
+                <th>咖啡名稱</th>
+                <th>價格</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Thymeleaf iteration -->
+            <tr th:each="coffee : ${coffeeList}">
+                <td th:text="${coffee.name}">Espresso</td>
+                <td th:text="${coffee.price}">TWD 100.0</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- Order Form -->
+    <form action="#" th:action="@{/order/}" method="post">
+        <!-- Customer Name -->
+        <div class="mb-3">
+            <label for="customerName">客戶姓名</label>
+            <input type="text" 
+                   class="form-control" 
+                   id="customerName" 
+                   name="customer" 
+                   placeholder="請輸入您的姓名" />
+        </div>
+
+        <!-- Coffee Selection (checkboxes) -->
+        <div class="mb-3">
+            <label>選擇咖啡</label>
+            <div th:each="coffee : ${coffeeList}">
+                <input type="checkbox" 
+                       name="items" 
+                       th:value="${coffee.name}" 
+                       th:id="'coffee-' + ${coffee.name}" />
+                <label th:for="'coffee-' + ${coffee.name}" 
+                       th:text="${coffee.name}">Espresso</label>
+            </div>
+        </div>
+
+        <!-- Error Message Display -->
+        <div th:if="${message != null and message != ''}" 
+             class="alert alert-warning">
+            <span th:text="${message}"></span>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn btn-primary">送出訂單</button>
+    </form>
+</body>
+</html>
+```
+
+### Sample Output
+
+**Browser Output (GET /order/):**
+
+```
+┌────────────────────────────────────────┐
+│   SpringBucks 咖啡訂購系統                │
+├────────────────────────────────────────┤
+│ 今日咖啡選單                              │
+│ ─────────────────────────────────────  │
+│ Espresso        TWD 100.00            │
+│ Latte           TWD 125.00            │
+│ Capuccino       TWD 125.00            │
+│ Mocha           TWD 150.00            │
+│ Macchiato       TWD 150.00            │
+│                                        │
+│ 建立您的訂單                              │
+│ ─────────────────────────────────────  │
+│ 客戶姓名: [____________]                 │
+│                                        │
+│ 選擇咖啡:                                │
+│ ☐ Espresso                             │
+│ ☐ Latte                                │
+│ ☐ Mocha                                │
+│                                        │
+│        [送出訂單]                         │
+└────────────────────────────────────────┘
+```
+
+**Console Output:**
+
+```
+INFO - Receive new Order NewOrderRequest(customer=John Doe, items=[espresso, latte])
+
+Hibernate: 
+    insert 
+    into
+        t_order
+        (create_time, customer, state, update_time, id) 
+    values
+        (?, ?, ?, ?, default)
+
+Order created successfully: Order ID = 1
+```
+
+**Redirect After Success:**
+
+```
+HTTP/1.1 302 Found
+Location: http://localhost:8080/order/1
+```
+
+## Key Components
+
+### @ModelAttribute Pattern
+
+**Purpose:** Automatically populate model attributes for all handler methods in a controller
+
 ```java
-/**
- * 展示 Thymeleaf 模板的使用方式
- * 返回 ModelAndView 物件，包含資料和視圖名稱
- */
+@Controller
+@RequestMapping("/order")
+public class CoffeeOrderController {
+    
+    /**
+     * This method executes BEFORE every handler method
+     * Returns value is automatically added to Model as "coffeeList"
+     */
+    @ModelAttribute
+    public List<Coffee> coffeeList() {
+        return coffeeService.getAllCoffee();
+    }
+    
+    /**
+     * Can access ${coffeeList} in Thymeleaf template
+     * No need to explicitly add to Model
+     */
+    @GetMapping("/")
+    public ModelAndView showCreateForm() {
+        // coffeeList automatically available in view
+        return new ModelAndView("create-order-form");
+    }
+}
+```
+
+**Benefits:**
+- ✅ DRY principle: Define once, use in all handlers
+- ✅ Automatic model population
+- ✅ Cleaner controller code
+- ✅ Consistent data availability
+
+### MoneyFormatter
+
+```java
+@Component
+public class MoneyFormatter implements Formatter<Money> {
+    
+    /**
+     * Parse String to Money (e.g., "100.00" → TWD 100.00)
+     */
+    @Override
+    public Money parse(String text, Locale locale) throws ParseException {
+        if (NumberUtils.isParsable(text)) {
+            return Money.of(CurrencyUnit.of("TWD"), new BigDecimal(text));
+        }
+        throw new ParseException(text, 0);
+    }
+    
+    /**
+     * Format Money to String (e.g., TWD 100.00 → "TWD 100.00")
+     */
+    @Override
+    public String print(Money money, Locale locale) {
+        if (money != null) {
+            return money.getCurrencyUnit().getCode() + " " + money.getAmount();
+        }
+        return null;
+    }
+}
+```
+
+**Configuration:**
+
+```java
+@SpringBootApplication
+public class WaiterServiceApplication implements WebMvcConfigurer {
+    
+    @Autowired
+    private MoneyFormatter moneyFormatter;
+    
+    /**
+     * Register custom Formatter
+     */
+    @Override
+    public void addFormatters(FormatterRegistry registry) {
+        registry.addFormatter(moneyFormatter);
+    }
+}
+```
+
+### Database Schema
+
+**schema.sql:**
+
+```sql
+-- Coffee table
+create table t_coffee (
+    id bigint auto_increment,
+    create_time timestamp,
+    update_time timestamp,
+    name varchar(255),
+    price bigint,              -- Stored in cents (TWD minor unit)
+    primary key (id)
+);
+
+-- Order table
+create table t_order (
+    id bigint auto_increment,
+    create_time timestamp,
+    update_time timestamp,
+    customer varchar(255),
+    state integer not null,    -- 0=INIT, 1=PAID, 2=BREWING, 3=BREWED, 4=TAKEN, 5=CANCELLED
+    primary key (id)
+);
+
+-- Order-Coffee relationship (many-to-many)
+create table t_order_coffee (
+    coffee_order_id bigint not null,
+    items_id bigint not null
+);
+```
+
+**data.sql:**
+
+```sql
+-- Initial coffee data (5 items)
+insert into t_coffee (name, price, create_time, update_time) 
+    values ('espresso', 10000, now(), now());
+insert into t_coffee (name, price, create_time, update_time) 
+    values ('latte', 12500, now(), now());
+insert into t_coffee (name, price, create_time, update_time) 
+    values ('capuccino', 12500, now(), now());
+insert into t_coffee (name, price, create_time, update_time) 
+    values ('mocha', 15000, now(), now());
+insert into t_coffee (name, price, create_time, update_time) 
+    values ('macchiato', 15000, now(), now());
+```
+
+## Thymeleaf Features
+
+### Template Syntax
+
+#### Variable Expression
+
+```html
+<!-- Output: Espresso -->
+<span th:text="${coffee.name}">Coffee Name</span>
+
+<!-- Equivalent to: coffee.getName() -->
+```
+
+#### URL Expression
+
+```html
+<!-- Output: /order/ -->
+<form th:action="@{/order/}" method="post">
+
+<!-- With path variable: /order/123 -->
+<a th:href="@{/order/{id}(id=${order.id})}">View Order</a>
+
+<!-- With query parameter: /coffee/?name=espresso -->
+<a th:href="@{/coffee/(name=${name})}">Search</a>
+```
+
+#### Iteration
+
+```html
+<!-- Iterate over list -->
+<tr th:each="coffee : ${coffeeList}">
+    <td th:text="${coffee.name}">Espresso</td>
+    <td th:text="${coffee.price}">TWD 100.0</td>
+</tr>
+
+<!-- With iteration status -->
+<div th:each="coffee, stat : ${coffeeList}">
+    <span th:text="${stat.index}">0</span>.
+    <span th:text="${coffee.name}">Espresso</span>
+    <span th:if="${stat.last}">(Last)</span>
+</div>
+```
+
+#### Conditional
+
+```html
+<!-- th:if -->
+<div th:if="${message != null}" class="alert">
+    <span th:text="${message}">Error message</span>
+</div>
+
+<!-- th:unless (opposite of th:if) -->
+<div th:unless="${message == null}">
+    <span th:text="${message}">Error message</span>
+</div>
+
+<!-- th:switch -->
+<div th:switch="${order.state}">
+    <span th:case="'INIT'">初始化</span>
+    <span th:case="'PAID'">已付款</span>
+    <span th:case="'BREWING'">製作中</span>
+    <span th:case="*">未知狀態</span>
+</div>
+```
+
+#### Form Binding
+
+```html
+<!-- Simple input binding -->
+<input type="text" name="customer" th:value="${order.customer}" />
+
+<!-- Checkbox binding -->
+<input type="checkbox" 
+       name="items" 
+       th:value="${coffee.name}" 
+       th:id="'coffee-' + ${coffee.name}" />
+<label th:for="'coffee-' + ${coffee.name}" 
+       th:text="${coffee.name}">Espresso</label>
+
+<!-- Select binding -->
+<select name="state">
+    <option th:each="state : ${states}" 
+            th:value="${state}" 
+            th:text="${state}">INIT</option>
+</select>
+```
+
+### Thymeleaf Namespace
+
+```html
+<html xmlns:th="http://www.thymeleaf.org" lang="zh-TW">
+```
+
+**Purpose:**
+- Enable IDE auto-completion
+- XML validation
+- Required for `th:*` attributes
+
+## Form Submission vs JSON API
+
+### Form Submission (Thymeleaf)
+
+```java
+// Controller
+@PostMapping(path = "/", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE)
+public String createOrder(@Valid NewOrderRequest newOrder,
+                         BindingResult result,
+                         ModelMap map) {
+    if (result.hasErrors()) {
+        return "create-order-form";  // Re-render with errors
+    }
+    // Process order...
+    return "redirect:/order/" + order.getId();
+}
+```
+
+**Request:**
+```http
+POST /order/ HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
+
+customer=John+Doe&items=espresso&items=latte
+```
+
+**Response:** HTML redirect
+```http
+HTTP/1.1 302 Found
+Location: http://localhost:8080/order/1
+```
+
+### JSON API
+
+```java
+// Controller
+@PostMapping(path = "/", consumes = MediaType.APPLICATION_JSON_VALUE)
+@ResponseBody
+@ResponseStatus(HttpStatus.CREATED)
+public CoffeeOrder create(@RequestBody NewOrderRequest newOrder) {
+    // Process order...
+    return order;
+}
+```
+
+**Request:**
+```http
+POST /order/ HTTP/1.1
+Content-Type: application/json
+
+{
+  "customer": "John Doe",
+  "items": ["espresso", "latte"]
+}
+```
+
+**Response:** JSON object
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{
+  "id": 1,
+  "customer": "John Doe",
+  "state": "INIT",
+  "items": [...]
+}
+```
+
+### Comparison
+
+| Feature | Form Submission | JSON API |
+|---------|----------------|----------|
+| **Content-Type** | application/x-www-form-urlencoded | application/json |
+| **View Technology** | Thymeleaf (server-side) | JavaScript (client-side) |
+| **Return Type** | View name / Redirect URL | Java object (auto-serialized) |
+| **Error Handling** | Re-render form with errors | JSON error response |
+| **Use Case** | Traditional web apps | SPA, Mobile apps, API clients |
+| **SEO** | ✅ Excellent | ❌ Poor (requires SSR) |
+| **JavaScript Required** | ❌ No | ✅ Yes |
+
+## Bean Validation
+
+### NewOrderRequest Validation
+
+```java
+@Data
+public class NewOrderRequest {
+    
+    @NotBlank(message = "客戶姓名不可為空")
+    private String customer;
+    
+    @NotEmpty(message = "至少選擇一項咖啡")
+    private List<String> items;
+}
+```
+
+### Validation Annotations
+
+| Annotation | Description | Example |
+|------------|-------------|---------|
+| `@NotNull` | Value cannot be null | `@NotNull String name` |
+| `@NotEmpty` | Collection/String not empty | `@NotEmpty List<String> items` |
+| `@NotBlank` | String not blank (trims whitespace) | `@NotBlank String customer` |
+| `@Size(min, max)` | Collection/String size | `@Size(min=1, max=10) List` |
+| `@Min(value)` | Number minimum | `@Min(0) Integer age` |
+| `@Max(value)` | Number maximum | `@Max(100) Integer score` |
+| `@Email` | Valid email format | `@Email String email` |
+| `@Pattern(regex)` | Regex pattern match | `@Pattern(regexp="[0-9]+")` |
+
+### BindingResult Usage
+
+```java
+@PostMapping("/order/")
+public String createOrder(@Valid NewOrderRequest newOrder,
+                         BindingResult result,
+                         ModelMap map) {
+    
+    // Check for validation errors
+    if (result.hasErrors()) {
+        log.warn("Validation errors: {}", result.getAllErrors());
+        
+        // Get specific field error
+        FieldError fieldError = result.getFieldError("customer");
+        if (fieldError != null) {
+            log.warn("Field: {}, Message: {}", 
+                    fieldError.getField(), 
+                    fieldError.getDefaultMessage());
+        }
+        
+        // Add error message to model
+        map.addAttribute("message", "驗證失敗：" + result.getErrorCount() + " 個錯誤");
+        
+        // Re-render form
+        return "create-order-form";
+    }
+    
+    // Validation passed, proceed with order creation
+    // ...
+}
+```
+
+**Error Display in Thymeleaf:**
+
+```html
+<!-- Display general error message -->
+<div th:if="${message != null}" class="alert alert-warning">
+    <span th:text="${message}"></span>
+</div>
+
+<!-- Display field-specific errors -->
+<div th:if="${#fields.hasErrors('customer')}" class="text-danger">
+    <span th:errors="*{customer}">Customer error</span>
+</div>
+```
+
+## Caching Strategy
+
+### @Cacheable Configuration
+
+```java
+@Service
+@CacheConfig(cacheNames = "coffee")
+public class CoffeeService {
+    
+    /**
+     * Cache result by method parameters
+     * Key: coffee name
+     * Value: Coffee object
+     */
+    @Cacheable
+    public List<Coffee> getCoffeeByName(List<String> names) {
+        return coffeeRepository.findByNameInOrderById(names);
+    }
+    
+    /**
+     * Cache entire list
+     * Key: "allCoffees" (fixed)
+     */
+    @Cacheable(key = "'allCoffees'")
+    public List<Coffee> getAllCoffee() {
+        return coffeeRepository.findAll();
+    }
+    
+    /**
+     * Evict cache when updating
+     */
+    @CacheEvict
+    public Coffee updateCoffee(Coffee coffee) {
+        return coffeeRepository.save(coffee);
+    }
+}
+```
+
+### Enable Caching
+
+```java
+@SpringBootApplication
+@EnableCaching  // Enable Spring Cache
+public class WaiterServiceApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(WaiterServiceApplication.class, args);
+    }
+}
+```
+
+## Testing
+
+### Run Tests
+
+```bash
+# Run all tests
+./mvnw test
+
+# Run specific test class
+./mvnw test -Dtest=WaiterServiceApplicationTests
+
+# Run with coverage
+./mvnw test jacoco:report
+```
+
+### Manual Testing
+
+**Test Form Submission:**
+
+```bash
+# 1. Open browser
+http://localhost:8080/order/
+
+# 2. Fill in form
+Customer Name: John Doe
+Select Coffees: ☑ Espresso, ☑ Latte
+
+# 3. Submit form
+Click "送出訂單"
+
+# 4. Verify redirect
+Should redirect to: /order/1
+```
+
+**Test JSON API:**
+
+```bash
+# Create order via JSON
+curl -X POST http://localhost:8080/order/ \
+  -H "Content-Type: application/json" \
+  -d '{
+    "customer": "John Doe",
+    "items": ["espresso", "latte"]
+  }'
+
+# Expected response:
+{
+  "id": 1,
+  "customer": "John Doe",
+  "state": "INIT",
+  "items": [
+    { "name": "espresso", "price": 100.00 },
+    { "name": "latte", "price": 125.00 }
+  ]
+}
+```
+
+## Best Practices Demonstrated
+
+1. **MVC Separation**: Clear Controller → Service → Repository layers
+2. **@ModelAttribute Pattern**: Automatic model population
+3. **Content Negotiation**: Same endpoint supports Form + JSON
+4. **Bean Validation**: Input validation with @Valid
+5. **Thymeleaf Template**: Server-side rendering with Bootstrap 5
+6. **MoneyFormatter**: Custom type conversion
+7. **Cache Strategy**: @Cacheable for performance
+8. **Error Handling**: BindingResult for validation errors
+9. **Redirect After Post**: Prevent duplicate form submissions
+
+## Thymeleaf vs JSP
+
+| Feature | Thymeleaf | JSP |
+|---------|-----------|-----|
+| **Natural Templates** | ✅ Valid HTML | ❌ Invalid HTML (JSP tags) |
+| **Preview in Browser** | ✅ Yes (with mock data) | ❌ No (requires server) |
+| **Spring Boot Default** | ✅ Yes | ❌ No (requires dependencies) |
+| **Performance** | Good (caching) | Better (pre-compiled) |
+| **Learning Curve** | Low (HTML-like) | Medium (custom tags) |
+| **IDE Support** | ✅ Excellent | ✅ Excellent |
+| **Template Location** | `resources/templates/` | `webapp/WEB-INF/jsp/` |
+
+## Common Issues
+
+### Issue 1: Template Not Found
+
+**Error:**
+```
+org.thymeleaf.exceptions.TemplateInputException: 
+Error resolving template "create-order-form", 
+template might not exist
+```
+
+**Causes:**
+- Template file not in `resources/templates/`
+- Incorrect view name returned
+- File extension missing `.html`
+
+**Solutions:**
+
+```java
+// ✅ Correct: return view name (no extension)
+return new ModelAndView("create-order-form");
+
+// ❌ Wrong: include extension
+return new ModelAndView("create-order-form.html");
+
+// Verify file location
+src/main/resources/templates/create-order-form.html
+```
+
+### Issue 2: Model Attribute Not Available
+
+**Error in Template:**
+```
+org.thymeleaf.exceptions.TemplateProcessingException:
+Exception evaluating SpringEL expression: "coffeeList"
+```
+
+**Solution:**
+
+```java
+// Option 1: @ModelAttribute (recommended)
+@ModelAttribute
+public List<Coffee> coffeeList() {
+    return coffeeService.getAllCoffee();
+}
+
+// Option 2: Explicit model addition
 @GetMapping("/")
 public ModelAndView showCreateForm() {
-    return new ModelAndView("order/createOrderForm")
+    return new ModelAndView("create-order-form")
             .addObject("coffeeList", coffeeService.getAllCoffee());
 }
-```
 
-#### 3. 表單驗證處理
-```java
-/**
- * 處理表單提交並進行資料驗證
- * 使用 BindingResult 檢查驗證錯誤
- */
-@PostMapping(path = "/", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE)
-public ModelAndView createOrder(@Valid NewOrderRequest newOrder,
-                               BindingResult result) {
-    // 驗證邏輯...
+// Option 3: ModelMap parameter
+@GetMapping("/")
+public String showCreateForm(ModelMap map) {
+    map.addAttribute("coffeeList", coffeeService.getAllCoffee());
+    return "create-order-form";
 }
 ```
 
-## 參考資源
+### Issue 3: Form Data Not Binding
 
-- [Spring Boot 官方文件](https://spring.io/projects/spring-boot)
-- [Thymeleaf 官方文件](https://www.thymeleaf.org/)
-- [Spring Data JPA 參考手冊](https://docs.spring.io/spring-data/jpa/docs/current/reference/html/)
-- [Hibernate 6.x 文件](https://hibernate.org/orm/documentation/6.2/)
+**Problem:** Form submission but data is null
 
-## 注意事項與最佳實踐
+**Check List:**
 
-### ⚠️ 重要提醒
+```html
+<!-- ✅ Correct: name attribute matches Java field -->
+<input type="text" name="customer" />
 
-| 項目 | 說明 | 建議做法 |
-|------|------|----------|
-| 貨幣處理 | 避免浮點數計算誤差 | 使用 Joda Money 或 BigDecimal |
-| 模板快取 | 開發環境中的模板更新 | 設定 `spring.thymeleaf.cache=false` |
-| 資料驗證 | 輸入資料安全性 | 使用 @Valid 和 Bean Validation |
-| 快取策略 | 提升查詢效能 | 使用 @Cacheable 註解 |
+<!-- ❌ Wrong: missing name attribute -->
+<input type="text" />
 
-### 🔒 最佳實踐指南
+<!-- ✅ Correct: checkbox array binding -->
+<input type="checkbox" name="items" value="espresso" />
+<input type="checkbox" name="items" value="latte" />
 
-- **分層架構**：嚴格遵循 Controller → Service → Repository 的分層設計
-- **例外處理**：統一處理例外，避免敏感資訊洩露
-- **程式碼註解**：在複雜邏輯處添加清楚的中文註解
-- **單元測試**：為重要業務邏輯撰寫測試案例
-- **模板設計**：使用 Thymeleaf 的語法特性提升開發效率
+<!-- ❌ Wrong: single checkbox with array field -->
+<input type="checkbox" name="items" value="espresso,latte" />
+```
 
-### 🚀 效能優化建議
+**Java Field:**
+```java
+@Data
+public class NewOrderRequest {
+    private String customer;      // Binds to: name="customer"
+    private List<String> items;   // Binds to: name="items" (multiple)
+}
+```
 
-- 使用 `@Cacheable` 快取常用查詢結果
-- 適當使用 `@Transactional` 管理資料庫交易
-- 考慮使用連線池優化資料庫連線
-- 實作分頁查詢處理大量資料
+### Issue 4: Validation Not Working
 
-## 授權說明
+**Problem:** @Valid not triggering validation
 
-本專案採用 MIT 授權條款，詳見 LICENSE 檔案。
+**Solutions:**
 
-## 關於我們
+```java
+// ✅ Correct: @Valid + BindingResult + check hasErrors()
+@PostMapping("/order/")
+public String createOrder(@Valid NewOrderRequest newOrder,
+                         BindingResult result) {
+    if (result.hasErrors()) {
+        return "create-order-form";
+    }
+    // ...
+}
 
-我們主要專注在敏捷專案管理、物聯網（IoT）應用開發和領域驅動設計（DDD）。喜歡把先進技術和實務經驗結合，打造好用又靈活的軟體解決方案。
+// ❌ Wrong: Missing @Valid
+@PostMapping("/order/")
+public String createOrder(NewOrderRequest newOrder) {
+    // Validation never executes!
+}
 
-## 聯繫我們
+// ❌ Wrong: @Valid but no BindingResult
+@PostMapping("/order/")
+public String createOrder(@Valid NewOrderRequest newOrder) {
+    // Throws exception instead of populating BindingResult
+}
+```
 
-- **FB 粉絲頁**：[風清雲談 | Facebook](https://www.facebook.com/profile.php?id=61576838896062)
-- **LinkedIn**：[linkedin.com/in/chu-kuo-lung](https://www.linkedin.com/in/chu-kuo-lung)
-- **YouTube 頻道**：[雲談風清 - YouTube](https://www.youtube.com/channel/UCXDqLTdCMiCJ1j8xGRfwEig)
-- **風清雲談 部落格**：[風清雲談](https://blog.fengqing.tw/)
-- **電子郵件**：[fengqing.tw@gmail.com](mailto:fengqing.tw@gmail.com)
+## Performance Optimization
+
+### Template Caching
+
+**Development:**
+```properties
+# Disable cache for hot reload
+spring.thymeleaf.cache=false
+```
+
+**Production:**
+```properties
+# Enable cache for performance
+spring.thymeleaf.cache=true
+```
+
+### Database Query Optimization
+
+```java
+@Service
+public class CoffeeService {
+    
+    // ✅ Use cache for frequently accessed data
+    @Cacheable("coffee")
+    public List<Coffee> getAllCoffee() {
+        return coffeeRepository.findAll();
+    }
+    
+    // ✅ Use specific queries instead of findAll()
+    public List<Coffee> getCoffeeByName(List<String> names) {
+        return coffeeRepository.findByNameInOrderById(names);
+    }
+    
+    // ✅ Use pagination for large datasets
+    public Page<Coffee> getCoffeePage(Pageable pageable) {
+        return coffeeRepository.findAll(pageable);
+    }
+}
+```
+
+### Static Resources
+
+```properties
+# Enable static resource caching
+spring.web.resources.cache.cachecontrol.max-age=365d
+spring.web.resources.cache.cachecontrol.cache-public=true
+```
+
+## Security Considerations
+
+### CSRF Protection
+
+Spring Security CSRF is enabled by default. Include CSRF token in forms:
+
+```html
+<form th:action="@{/order/}" method="post">
+    <!-- Thymeleaf automatically includes CSRF token -->
+    <input type="text" name="customer" />
+    <button type="submit">Submit</button>
+</form>
+```
+
+### XSS Prevention
+
+Thymeleaf escapes HTML by default:
+
+```html
+<!-- Escaped (safe) - default behavior -->
+<span th:text="${userInput}">User input</span>
+
+<!-- Unescaped (dangerous) - only use for trusted content -->
+<span th:utext="${trustedHtml}">HTML content</span>
+```
+
+### Input Validation
+
+```java
+// Always validate user input
+@PostMapping("/order/")
+public String createOrder(@Valid NewOrderRequest newOrder,
+                         BindingResult result) {
+    if (result.hasErrors()) {
+        return "create-order-form";
+    }
+    // Proceed with validated data
+}
+```
+
+## References
+
+- [Spring Boot Documentation](https://docs.spring.io/spring-boot/docs/current/reference/html/)
+- [Thymeleaf Documentation](https://www.thymeleaf.org/documentation.html)
+- [Thymeleaf + Spring Integration](https://www.thymeleaf.org/doc/tutorials/3.1/thymeleafspring.html)
+- [Spring MVC Form Handling](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-methods/modelattrib-method-args.html)
+- [Bean Validation Specification](https://beanvalidation.org/2.0/spec/)
+- [Bootstrap 5 Documentation](https://getbootstrap.com/docs/5.3/)
+
+## License
+
+MIT License - see [LICENSE](LICENSE) file for details.
+
+## About Us
+
+我們主要專注在敏捷專案管理、物聯網（IoT）應用開發和領域驅動設計（DDD）。喜歡把先進技術和實務經驗結合，打造好用又靈活的軟體解決方案。近來也積極結合 AI 技術，推動自動化工作流，讓開發與運維更有效率、更智慧。持續學習與分享，希望能一起推動軟體開發的創新和進步。
+
+## Contact
+
+**風清雲談** - 專注於敏捷專案管理、物聯網（IoT）應用開發和領域驅動設計（DDD）。
+
+- 🌐 官方網站：[風清雲談部落格](https://blog.fengqing.tw/)
+- 📘 Facebook：[風清雲談粉絲頁](https://www.facebook.com/profile.php?id=61576838896062)
+- 💼 LinkedIn：[Chu Kuo-Lung](https://www.linkedin.com/in/chu-kuo-lung)
+- 📺 YouTube：[雲談風清頻道](https://www.youtube.com/channel/UCXDqLTdCMiCJ1j8xGRfwEig)
+- 📧 Email：[fengqing.tw@gmail.com](mailto:fengqing.tw@gmail.com)
 
 ---
 
-**📅 最後更新：2025-07-11**  
-**👨‍💻 維護者：風清雲談團隊** 
+**⭐ 如果這個專案對您有幫助，歡迎給個 Star！**
